@@ -1,0 +1,61 @@
+<odoo>
+    <data>
+        <template id="portal_my_invoices_extended" inherit_id="account.portal_my_invoices">
+            <!-- "Go For Payment" button -->
+            <xpath expr="//t[@t-call='portal.portal_table']" position="before">
+                <div t-if="invoices" class="oe_button_toggle_pay_now mb-3">
+                    <a class="btn btn-primary pay_now d-none" href="#">
+                        <i class="oi" data-icon="arrow_circle_right"/>
+                        Go For Payment
+                    </a>
+                </div>
+            </xpath>
+            <!-- Select checkbox and partial payment amount columns -->
+            <xpath expr="//thead/tr" position="inside">
+                <th name="invoice_select">Select</th>
+                <th name="invoice_partial_payment">Amount to Pay</th>
+            </xpath>
+            <xpath expr="//tbody/t/tr" position="inside">
+                <td class="oe_button_toggle invoice_checkbox">
+                    <input t-if="invoice._has_to_be_paid()" type="checkbox" class="invoice-checkbox" t-att-value="invoice.id"/>
+                </td>
+                <td class="oe_partial_payment">
+                    <input t-if="invoice._has_to_be_paid()" type="text" class="partial-payment form-control form-control-sm" name="partial_payment"/>
+                </td>
+            </xpath>
+        </template>
+
+        <template id="multi_invoice_payment_methods" name="Payment Methods">
+            <t t-call="portal.frontend_layout">
+                <t t-set="page_title" t-value="'Payment'"/>
+                <t t-set="additional_title"><t t-esc="page_title"/></t>
+                <div class="wrap">
+                    <div class="container">
+                        <t t-call="payment.portal_breadcrumb"/>
+                        <div class="row justify-content-center">
+                            <div class="col-lg-7">
+                                <div class="row">
+                                    <div class="col-sm">
+                                        <span>Amount</span><br/>
+                                        <span t-esc="total_amount"/>
+                                    </div>
+                                    <div class="col-sm">
+                                        <span>Reference</span><br/>
+                                        <span t-esc="invoice_ids"/>
+                                    </div>
+                                </div><br/>
+                                <div t-if="not payment_methods_sudo and not tokens_sudo"
+                                     class="alert alert-warning">
+                                    <strong>No suitable payment method could be found.</strong><br/>
+                                    If you believe that it is an error, please contact the website
+                                    administrator.
+                                </div>
+                                <t t-else="" t-call="payment.form"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

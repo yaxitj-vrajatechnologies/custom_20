@@ -1,0 +1,25 @@
+<odoo>
+    <record id="view_invoice_picking_link_form" model="ir.ui.view">
+        <field name="name">view.invoice.picking.link</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_delivery_pickings"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="local_shipping"
+                        invisible="delivery_picking_count == 0 or move_type not in ('out_invoice', 'out_refund')">
+                    <field name="delivery_picking_count" string="Delivery" widget="statinfo"/>
+                </button>
+                <button name="action_view_delivery_pickings"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="local_shipping"
+                        invisible="delivery_picking_count == 0 or move_type not in ('in_invoice', 'in_refund')">
+                    <field name="delivery_picking_count" string="Receipt" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

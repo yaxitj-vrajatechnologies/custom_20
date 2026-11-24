@@ -1,5 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
-access_printnode_connect,access.printnode.connect,printnode.connect,base.group_user,crud,
+access_printnode_connect,access.printnode.connect,printnode.connect,base.group_system,crud,
 access_printnode_printer_vts,access.printnode.printer.vts,printnode.printer.vts,base.group_user,crud,
 access_printnode_computer_vts,access.printnode.computer.vts,printnode.computer.vts,base.group_user,crud,
 access_printnode_log_vts,access.printnode.log.vts,printnode.log.vts,base.group_user,crud,

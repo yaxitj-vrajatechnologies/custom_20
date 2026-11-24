@@ -1,0 +1,26 @@
+<odoo>
+    <data>
+        <record id="view_maintenance_request_vendor_wizard_form" model="ir.ui.view">
+            <field name="name">maintenance.request.purchase.order.wizard.form</field>
+            <field name="model">maintenance.request.purchase.order.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Select Vendor">
+                    <group>
+                        <field name="vendor_id"/>
+                        <field name="product_lines_ids" nolabel="1" colspan="2" create="0">
+                            <list>
+                                <field name="product_id"/>
+                                <field name="product_qty"/>
+                                <field name="unit_price"/>
+                            </list>
+                        </field>
+                    </group>
+                    <footer>
+                        <button name="action_create_purchase_order" type="object" string="Submit" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

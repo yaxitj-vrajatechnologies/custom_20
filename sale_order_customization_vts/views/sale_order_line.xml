@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="add_backorder_qty_field_and_add_groups_confirm_button" model="ir.ui.view">
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/field[@name='order_line']/form/group/group/field[@name='tax_ids']"
+                   position="after">
+                <field name="sale_price" string="Sale Price"/>
+                <field name="pre_order_price" string="Previous order price"/>
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='order_line']/list/column[@name='price_unit']"
+                   position="before">
+                <field name="sale_price" string="Sale Price"/>
+                <field name="pre_order_price" string="Previous order price"/>
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='order_line']/list/column[field[@name='qty_delivered']]"
+                   position="before">
+                <field name="qty_available" string="Available qty"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

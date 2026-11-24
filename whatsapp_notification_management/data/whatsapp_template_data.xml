@@ -1,6 +1,6 @@
 <odoo>
     <data noupdate="1">
-         Overdue Invoice Reminder
+        <!-- Overdue Invoice Reminder -->
 
         <record id="whatsapp_template_invoice_overdue" model="whatsapp.template">
             <field name="name">Overdue Invoice Reminder</field>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_config_settings_inherited_for_maintenance" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="maintenance.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <app name="maintenance" position="inside">
+                    <block title="Auto Generate Maintenance Request">
+                        <setting help="Enable to auto-generate maintenance requests and notify the user.">
+                            <field name="auto_generate_maintenance_req_and_notify"/>
+                        </setting>
+                        <setting help="Notify user when a maintenance request is generated." invisible="auto_generate_maintenance_req_and_notify == False">
+                            <field name="maintenance_req_notify_user_id"/>
+                        </setting>
+                    </block>
+                </app>
+            </field>
+        </record>
+    </data>
+</odoo>

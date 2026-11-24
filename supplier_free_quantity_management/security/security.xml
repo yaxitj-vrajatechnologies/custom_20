@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="group_supplier_free_override" model="res.groups">
+        <field name="name">Override Supplier Free Quantities</field>
+    </record>
+</odoo>

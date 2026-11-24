@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+     <record id="account_move_form_inherit_direct_print" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.direct.print</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button type="object" name="action_direct_print" string="Print Invoice" class="oe_highlight"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

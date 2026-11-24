@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_sale_commission_vts_view" model="ir.ui.view">
+        <field name="name">res.config.settings.sale.commission.vts.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Product Stock Check" name="product_stock_check_setting_container">
+                    <setting id="check_product_stock_setting"
+                             string="Check Product Stock"
+                             help="Choose how stock is shown when you click the stock button on a sale order line.">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="check_product_stock" widget="radio" class="o_light_label"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

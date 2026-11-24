@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_maintenance_request_form_inherit_for_asset" model="ir.ui.view">
+            <field name="name">maintenance.request.form.inherit.for.asset</field>
+            <field name="model">maintenance.request</field>
+            <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+            <field name="arch" type="xml">
+                <field name="equipment_id" position="before">
+                    <field name="maintenance_for" widget="radio" options="{'horizontal': true}"/>
+                </field>
+                <field name="equipment_id" position="after">
+                    <field name="account_asset_id" invisible="maintenance_for == 'Equipment'"/>
+                </field>
+                <field name="equipment_id" position="attributes">
+                    <attribute name="invisible">maintenance_for == 'Asset'</attribute>
+                </field>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Products needed for Asset Maintenance" invisible="maintenance_for == 'Equipment'">
+                        <button name="action_open_vendor_wizard" type="object" class="btn-primary"
+                                invisible="maintenance_for == 'Equipment'" string="Create Purchase Order"/>
+                        <br/><br/>
+                        <field name="maintenance_request_product_lines">
+                            <list editable="bottom">
+                                <field name="product_id"/>
+                                <field name="product_qty"/>
+                                <field name="unit_price"/>
+                                <field name="sub_total" readonly="1"/>
+                            </list>
+                        </field>
+                        <group>
+                            <group class="oe_subtotal_footer oe_right" name="final_total">
+                                <field name="total_amount" readonly="1"/>
+                                <field name="labor_cost"/>
+                                <field name="other_cost"/>
+                                <field name="final_total" readonly="1"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//sheet" position="inside">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_purchase_orders" icon="edit_square" class="oe_stat_button"
+                                type="object" invisible="purchase_order_count == 0">
+                            <field name="purchase_order_count" string="Purchase Orders" widget="statinfo"/>
+                        </button>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

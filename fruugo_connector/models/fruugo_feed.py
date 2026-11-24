@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-import base64
 import logging
 import time
 import uuid
@@ -282,7 +281,7 @@ class FruugoFeed(models.Model):
             attachment = self.env['ir.attachment'].sudo().create({
                 'name': FEED_FILENAME,
                 'type': 'binary',
-                'datas': base64.b64encode(encoded),
+                'raw': encoded,
                 'mimetype': 'application/xml',
                 'res_model': 'fruugo.feed',
                 'res_id': self.id,
@@ -332,7 +331,7 @@ class FruugoFeed(models.Model):
             order='create_date desc', limit=1,
         )
         if last_log and last_log.attachment_id:
-            return base64.b64decode(last_log.attachment_id.datas)
+            return bytes(last_log.attachment_id.raw)
 
         # On-the-fly fallback (no log yet)
         xml_content, _ = self._generate_xml_content()

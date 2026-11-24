@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="add_order_status_sale_order_view_tree" model="ir.ui.view">
+        <field name="name">add.order.status.sale.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="priority">2</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="order_state"/>
+                <field name="payment_status"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="add_order_status_in_quotation_view_tree" model="ir.ui.view">
+        <field name="name">add.order.status.quotation.tree</field>
+        <field name="model">sale.order</field>
+        <field name="priority">2</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="order_state"/>
+                <field name="payment_status"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="add_order_status_field_sale_order_form_view" model="ir.ui.view">
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/field[@name='payment_term_id']" position="after">
+                <field name="order_state"/>
+                <field name="payment_status"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

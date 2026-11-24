@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_export_multiple_invoice_wizard,User : Export Multiple Invoice,export.multiple.invoice.wizard,group_export_invoice,crud,

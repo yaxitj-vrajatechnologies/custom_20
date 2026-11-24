@@ -1,0 +1,5 @@
+<odoo>
+    <menuitem id="menu_supplier_rebate_root" name="Supplier Rebates" parent="purchase.menu_purchase_root" sequence="60" groups="supplier_quarterly_rebate_management.group_rebate_user"/>
+    <menuitem id="menu_supplier_quarterly_rebate" name="Quarterly Rebates" parent="menu_supplier_rebate_root" action="action_supplier_quarterly_rebate" sequence="10"/>
+    <menuitem id="menu_supplier_rebate_agreement" name="Rebate Agreements" parent="menu_supplier_rebate_root" action="action_supplier_rebate_agreement" sequence="20"/>
+</odoo>

@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-import base64
 import logging
 from datetime import date
 from dateutil.relativedelta import relativedelta
@@ -196,7 +195,7 @@ class VrajaAICard(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': filename,
             'type': 'binary',
-            'datas': base64.b64encode(pdf_content).decode('utf-8'),
+            'raw': pdf_content,
             'mimetype': 'application/pdf',
             'res_model': 'vraja.cashflow.analysis',
             'res_id': analysis.id,

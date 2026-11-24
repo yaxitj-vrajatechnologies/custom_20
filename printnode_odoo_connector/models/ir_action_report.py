@@ -37,7 +37,7 @@ class ActionsReport(models.Model):
 
     def print_report_validation(self, printer):
         if printer:
-            online = printer.printnode_instance_id.check_printer_status(printer)
+            online = printer.printnode_instance_id.sudo().check_printer_status(printer)
             if not online:
                 log_id = self.env['printnode.log.vts'].sudo().generate_printnode_logs(
                     printnode_opr_name='printjob_request',printnode_opr_type='print_request', instance=printer.printnode_instance_id.id,

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_supplier_free_rule_list" model="ir.ui.view">
+        <field name="name">supplier.free.quantity.rule.list</field>
+        <field name="model">supplier.free.quantity.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_id"/>
+                <field name="purchase_product_id"/>
+                <field name="free_product_id"/>
+                <field name="min_qty"/>
+                <field name="free_qty"/>
+                <field name="calculation"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_supplier_free_rule_form" model="ir.ui.view">
+        <field name="name">supplier.free.quantity.rule.form</field>
+        <field name="model">supplier.free.quantity.rule</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Free Quantity Offer">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Buy 20 Get 1 Free"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="partner_id" domain="[('supplier_rank', '&gt;', 0)]"/>
+                            <field name="purchase_product_id"/>
+                            <field name="free_product_id"/>
+                        </group>
+                        <group>
+                            <field name="min_qty"/>
+                            <field name="free_qty"/>
+                            <field name="calculation"/>
+                            <field name="priority"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_supplier_free_rule" model="ir.actions.act_window">
+        <field name="name">Supplier Free Quantity Rules</field>
+        <field name="res_model">supplier.free.quantity.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_supplier_free_rule" name="Supplier Free Quantity Rules"
+              parent="purchase.menu_purchase_config" action="action_supplier_free_rule"
+              groups="purchase.group_purchase_user" sequence="70"/>
+</odoo>

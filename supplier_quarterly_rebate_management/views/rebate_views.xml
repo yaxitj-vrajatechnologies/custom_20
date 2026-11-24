@@ -1,0 +1,141 @@
+<odoo>
+    <record id="view_supplier_quarterly_rebate_list" model="ir.ui.view">
+        <field name="name">supplier.quarterly.rebate.list</field>
+        <field name="model">supplier.quarterly.rebate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="year"/>
+                <field name="quarter"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="eligible_amount"/>
+                <field name="expected_amount"/>
+                <field name="actual_amount"/>
+                <field name="settled_amount"/>
+                <field name="outstanding_amount"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_supplier_quarterly_rebate_form" model="ir.ui.view">
+        <field name="name">supplier.quarterly.rebate.form</field>
+        <field name="model">supplier.quarterly.rebate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calculate" type="object" string="Calculate Rebate" class="btn-primary"
+                            invisible="state not in ('draft', 'calculated')"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'calculated'"/>
+                    <button name="action_create_credit_note" type="object" string="Create Vendor Credit Note"
+                            class="btn-primary" groups="account.group_account_invoice"
+                            invisible="state not in ('approved', 'settling') or credit_note_id"/>
+                    <button name="action_register_refund" type="object" string="Register Bank Refund"
+                            groups="account.group_account_invoice"
+                            invisible="state not in ('settling', 'settled') or settlement_method != 'bank'"/>
+                    <button name="action_apply_credit" type="object" string="Apply to Vendor Bill"
+                            groups="account.group_account_invoice"
+                            invisible="state not in ('settling', 'settled') or settlement_method == 'bank'"/>
+                    <button name="action_refresh_settlement" type="object" string="Refresh Settlement"
+                            invisible="state not in ('settling', 'settled')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancelled', 'settled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,calculated,approved,settling,settled"/>
+                </header>
+                <sheet>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="agreement_id" readonly="state != 'draft'" domain="[('state', '=', 'active')]"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="year" readonly="state != 'draft'"/>
+                            <field name="quarter" readonly="state != 'draft'"/>
+                            <field name="date_start" readonly="1"/>
+                            <field name="date_end" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="settlement_method" invisible="1"/>
+                            <field name="eligible_amount" readonly="1"/>
+                            <field name="minimum_eligible_amount" readonly="1"/>
+                            <field name="minimum_reached" readonly="1"/>
+                            <field name="expected_amount" readonly="1"/>
+                            <field name="actual_amount" readonly="state != 'calculated'"/>
+                            <field name="difference" readonly="1"/>
+                            <field name="difference_reason" readonly="state != 'calculated'"/>
+                            <field name="actual_confirmed" readonly="state != 'calculated'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Purchase Orders">
+                            <field name="po_line_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="purchase_id"/>
+                                    <field name="eligible_amount" sum="Total"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="purchase_id" string="Purchase Order"/>
+                                        <field name="eligible_amount"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Vendor Bills">
+                            <field name="bill_line_ids" readonly="1">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="move_id"/>
+                                    <field name="eligible_amount" sum="Total"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="move_id" string="Vendor Bill"/>
+                                        <field name="eligible_amount"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Approval">
+                            <group>
+                                <field name="approval_user_id" readonly="1"/>
+                                <field name="approval_date" readonly="1"/>
+                            </group>
+                            <field name="notes"/>
+                        </page>
+                        <page string="Settlement">
+                            <group>
+                                <group>
+                                    <field name="vendor_ref"
+                                           readonly="credit_note_id or state in ('settled', 'cancelled')"/>
+                                    <field name="credit_note_id" readonly="1"/>
+                                    <field name="settlement_status" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="settled_amount" readonly="1"/>
+                                    <field name="outstanding_amount" readonly="1"/>
+                                    <button name="action_view_credit_note" type="object"
+                                            string="Open Vendor Credit Note" invisible="not credit_note_id"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_supplier_quarterly_rebate" model="ir.actions.act_window">
+        <field name="name">Quarterly Rebates</field>
+        <field name="res_model">supplier.quarterly.rebate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

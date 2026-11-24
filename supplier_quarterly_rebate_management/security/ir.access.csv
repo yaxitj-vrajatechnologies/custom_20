@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_rebate_agreement_user,rebate.agreement.user,supplier.rebate.agreement,group_rebate_user,cru,
+access_quarterly_rebate_user,quarterly.rebate.user,supplier.quarterly.rebate,group_rebate_user,crud,
+access_rebate_po_user,rebate.purchase.user,supplier.rebate.purchase.line,group_rebate_user,crud,
+access_rebate_bill_user,rebate.bill.user,supplier.rebate.bill.line,group_rebate_user,crud,
+access_rebate_apply_wizard,rebate.apply.wizard,supplier.rebate.apply.credit,group_rebate_user,crud,
+rule_supplier_rebate_agreement_company,Rebate agreements: allowed companies,supplier.rebate.agreement,,crud,"[('company_id', 'in', company_ids)]"
+rule_supplier_rebate_company,Quarterly rebates: allowed companies,supplier.quarterly.rebate,,crud,"[('company_id', 'in', company_ids)]"
+rule_supplier_rebate_po_company,Rebate purchase lines: allowed companies,supplier.rebate.purchase.line,,crud,"[('rebate_id.company_id', 'in', company_ids)]"
+rule_supplier_rebate_bill_company,Rebate vendor bill lines: allowed companies,supplier.rebate.bill.line,,crud,"[('rebate_id.company_id', 'in', company_ids)]"

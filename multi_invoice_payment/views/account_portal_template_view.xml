@@ -1,0 +1,54 @@
+<odoo>
+    <data>
+        <template id="portal_my_invoices_extended" name="Payment on My Invoices" inherit_id="account.portal_my_invoices">
+            <xpath expr="//t[@t-call='portal.portal_layout']" position="inside">
+                <div class="oe_button_toggle_pay_now">
+                    <a class="btn btn-primary pay_now d-none" role="button" href="#">
+                        <i class="oi oi-filled" data-icon="arrow_circle_right"/><span class='d-none d-md-inline'> Go For Payment</span>
+                    </a>
+                </div><br/>
+            </xpath>
+            <xpath expr="//thead/tr/th[1]" position="before">
+                <th>#</th>
+            </xpath>
+            <xpath expr="//tbody//tr/td[1]" position="before">
+                <t t-if="invoice._has_to_be_paid()">
+                    <td class="oe_button_toggle invoice_checkbox">
+                        <input class="invoice-checkbox" type="checkbox" name="invoice_ids" t-att-value="invoice.id"
+                               t-attf-data-group="{{invoice.company_id.root_id.id}}-{{invoice.currency_id.id}}"/>
+                    </td>
+                </t>
+                <t t-else="">
+                    <td/>
+                </t>
+            </xpath>
+        </template>
+
+        <template id="multi_invoice_payment_methods" name="Payment Methods">
+            <t t-call="portal.frontend_layout">
+                <t t-set="page_title" t-value="'Payment'"/>
+                <t t-set="additional_title"><t t-out="page_title"/></t>
+                <div class="wrap">
+                    <div class="container">
+                        <t t-call="payment.portal_breadcrumb"/>
+                        <div class="row justify-content-center">
+                            <div class="col-lg-7">
+                                <div class="row">
+                                    <div class="col-sm">
+                                        <span>Amount</span><br/>
+                                        <span t-out="total_amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                    </div>
+                                    <div class="col-sm">
+                                        <span>Reference</span><br/>
+                                        <span t-out="invoice_ids"/>
+                                    </div>
+                                </div><br/>
+                                <t t-call="payment.form"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

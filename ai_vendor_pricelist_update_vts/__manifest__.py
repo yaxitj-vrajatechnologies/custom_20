@@ -53,7 +53,7 @@
     },
 
     # Odoo Store Specific
-    "images": ["ai_vendor_pricelist_update_vts/static/description/cover.gif"],
+    "images": ["static/description/cover.gif"],
 
     # Author
     "author": "Vraja Technologies",
@@ -66,6 +66,6 @@
     "installable": True,
     "application": True,
     "auto_install": False,
-    "price": "",
+    "price": "199",
     "currency": "USD",
 }

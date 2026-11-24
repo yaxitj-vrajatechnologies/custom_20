@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_supplier_free" model="ir.ui.view">
+        <field name="name">purchase.order.form.supplier.free</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_refresh_supplier_free_offers" string="Refresh Free Offers"
+                        type="object" class="btn-secondary" invisible="state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//field[@name='product_qty']" position="after">
+                <field name="is_supplier_free_line" string="Free" optional="show" readonly="1" force_save="1"/>
+                <field name="supplier_free_rule_id" string="Offer" optional="hide" readonly="1" force_save="1"/>
+                <field name="supplier_free_qty_received" string="Free Received" optional="hide" readonly="1"/>
+                <field name="supplier_free_manual_override" string="Qty Overridden" optional="hide" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//field[@name='product_qty']" position="attributes">
+                <attribute name="readonly">is_supplier_free_line and (not supplier_free_can_override or parent.state not in ('draft', 'sent'))</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//field[@name='product_qty']" position="before">
+                <field name="supplier_free_can_override" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="after">
+                <group string="Supplier Free Quantity Summary" col="3">
+                    <field name="free_offer_line_count" readonly="1"/>
+                    <field name="free_offer_quantity" readonly="1"/>
+                    <field name="free_offer_received_quantity" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

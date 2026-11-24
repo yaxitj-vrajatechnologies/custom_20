@@ -1,0 +1,9 @@
+<odoo noupdate="1">
+    <record id="seq_supplier_quarterly_rebate" model="ir.sequence">
+        <field name="name">Supplier Quarterly Rebate</field>
+        <field name="code">supplier.quarterly.rebate</field>
+        <field name="prefix">QR/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+{
+    'name': 'Sale Product Quantity Warhehouse/Location Wise',
+    'version': '20.0.1.0',
+    'price': '15',
+    'currency': 'EUR',
+    'license': 'OPL-1',
+    'category': 'Sales Management',
+    'summary': '''Add Available Qty,Sale Price and Previous Order Price in Sale Order Line.
+    vraja_featured_apps''',
+    'author':'Vraja Technologies',
+    'depends': ['sale_stock','stock','stock_delivery'],
+    'data': [
+        'security/ir.access.csv',
+        'views/sale_order_line.xml',
+        'wizard/res_config.xml',
+        'views/warehouse_product_wizard.xml',
+    ],
+    'test' :  [ ],
+    'css'  :  [ ],
+    'demo' :  [ ],
+    'website': 'https://www.vrajatechnologies.com',
+    'live_test_url': 'https://www.vrajatechnologies.com/contactus',
+    'installable' : True,
+    'application' :  False,
+    'images': ['static/description/cover.gif'],
+}

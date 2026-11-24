@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_export_multiple_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">view.export.multiple.invoice.wizard.form</field>
+        <field name="model">export.multiple.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="invoice_ids" widget="many2many_list" no_label="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_export_multiple_invoice" string="Export" type="object" class="oe_highlight"/>
+                    <button special="cancel" string="Cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_export_multiple_invoice_wizard" model="ir.actions.act_window">
+        <field name="name">Export Multiple Invoice</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">export.multiple.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="export_multiple_invoice_action" model="ir.actions.server">
+        <field name="name">Export Multiple Invoice</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+<field name="group_ids" eval="[(4, ref('export_multiple_invoice.group_export_invoice'))]"/>
+        <field name="code">action = env['ir.actions.act_window']._for_xml_id('export_multiple_invoice.action_export_multiple_invoice_wizard')
+        </field>
+    </record>
+</odoo>

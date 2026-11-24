@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.website_sale_close</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_info_settings" position="after">
+                <block title="E-commerce Closure" id="website_sale_close_settings" invisible="not website_id">
+                    <setting id="ecommerce_open_setting" string="E-commerce Open"
+                             help="Manual switch: uncheck to close the shop right now.">
+                        <field name="is_ecommerce_open"/>
+                        <div class="mt8">
+                            <span class="o_form_label">Status: </span>
+                            <field name="ecommerce_closure_status" class="fw-bold"/>
+                        </div>
+                    </setting>
+                    <setting id="ecommerce_schedule_setting" string="Scheduled Closure"
+                             help="The shop closes and reopens automatically. Times are in your user timezone.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="ecommerce_close_start" string="From" class="col-3 o_light_label"/>
+                                <field name="ecommerce_close_start" class="col"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="ecommerce_close_end" string="Until" class="col-3 o_light_label"/>
+                                <field name="ecommerce_close_end" class="col"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="ecommerce_internal_setting"
+                             help="Logged-in employees still see the normal shop, e.g. to test before go-live.">
+                        <field name="ecommerce_close_allow_internal"/>
+                    </setting>
+                    <setting id="ecommerce_closed_text_setting" string="Closure Message"
+                             help="Edited here in your own language. To translate it, go to Website &gt; Configuration &gt; Websites, open the website, tab &quot;E-commerce Closure&quot;.">
+                        <field name="text_closed_ecommerce" widget="html" class="mt8"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

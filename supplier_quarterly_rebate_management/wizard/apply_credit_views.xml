@@ -1,0 +1,20 @@
+<odoo>
+    <record id="view_supplier_rebate_apply_credit_form" model="ir.ui.view">
+        <field name="name">supplier.rebate.apply.credit.form</field>
+        <field name="model">supplier.rebate.apply.credit</field>
+        <field name="arch" type="xml">
+            <form string="Apply Supplier Rebate Credit">
+                <group>
+                    <field name="rebate_id"/>
+                    <field name="commercial_partner_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="bill_id" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply Credit" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="add_invoice_button_stock_picking_form_view" model="ir.ui.view">
+        <field name="name">add.invoice.button.stock.picking.form.view</field>
+        <field name="model">stock.picking</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <button type="object" name="action_view_account_invoice" string="Invoice" class="oe_stat_button"
+                        icon="edit_square" invisible="state != 'done' or picking_type_code == 'incoming'">
+                    <field name="account_invoice_ids" invisible="1"/>
+                </button>
+                <button type="object" name="action_view_account_invoice" string="Bill" class="oe_stat_button"
+                        icon="edit_square" invisible="state != 'done' or picking_type_code != 'incoming'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

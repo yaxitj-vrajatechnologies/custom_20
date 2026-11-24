@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_maintenance_asset_form_inherit_extended" model="ir.ui.view">
+        <field name="name">maintenance.asset.form.inherit</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='main_page']/group" position="inside">
+                <group string="Maintenance Details">
+                    <field name="maintenance_frequency"/>
+                    <field name="total_maintenance_cost"/>
+                </group>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Maintenance Checklists">
+                    <group>
+                        <field name="checklist_ids" widget="many2many_tags"/>
+                        <field name="responsible_user_id"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_maintenance_requests" type="object"
+                        class="oe_stat_button" icon="build" invisible="maintenance_request_count == 0">
+                    <field name="maintenance_request_count" string="Maintenance Requests" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

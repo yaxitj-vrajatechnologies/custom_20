@@ -1,0 +1,89 @@
+<odoo>
+    <record id="view_supplier_rebate_agreement_list" model="ir.ui.view">
+        <field name="name">supplier.rebate.agreement.list</field>
+        <field name="model">supplier.rebate.agreement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="calculation_type"/>
+                <field name="settlement_method"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_supplier_rebate_agreement_form" model="ir.ui.view">
+        <field name="name">supplier.rebate.agreement.form</field>
+        <field name="model">supplier.rebate.agreement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'active'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'active')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_rebates" type="object" class="oe_stat_button" icon="percent">
+                            <field name="rebate_count" widget="statinfo" string="Rebates"/>
+                        </button>
+                    </div>
+                    <h1>
+                        <field name="name" placeholder="e.g. Supplier ABC 2026 Quarterly Rebate"
+                               readonly="state != 'draft'"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="calculation_type" readonly="state != 'draft'"/>
+                            <field name="fixed_amount" invisible="calculation_type != 'fixed'"
+                                   required="calculation_type == 'fixed'" readonly="state != 'draft'"/>
+                            <field name="percentage" invisible="calculation_type != 'percentage'"
+                                   required="1" readonly="state != 'draft'"/>
+                            <field name="basis" readonly="state != 'draft'"/>
+                            <field name="minimum_eligible_amount" required="1" readonly="state != 'draft'"/>
+                            <field name="settlement_method" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Product Eligibility">
+                        <field name="eligibility_type" readonly="state != 'draft'"/>
+                        <field name="product_ids" widget="many2many_tags"
+                               invisible="eligibility_type not in ('products', 'products_categories')"
+                               readonly="state != 'draft'"/>
+                        <field name="category_ids" widget="many2many_tags"
+                               invisible="eligibility_type not in ('categories', 'products_categories')"
+                               readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <group string="Quarter-End Processing">
+                            <field name="automatic_processing" readonly="state in ('closed', 'cancelled')"/>
+                        </group>
+                        <group string="Accounting Configuration">
+                            <field name="purchase_journal_id"
+                                   domain="[('type', '=', 'purchase'), ('company_id', '=', company_id)]"
+                                   readonly="state != 'draft'"/>
+                            <field name="rebate_account_id" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_supplier_rebate_agreement" model="ir.actions.act_window">
+        <field name="name">Rebate Agreements</field>
+        <field name="res_model">supplier.rebate.agreement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

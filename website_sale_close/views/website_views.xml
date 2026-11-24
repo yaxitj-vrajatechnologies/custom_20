@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Website form (Website > Configuration > Websites): here the closure
+         message can be translated with the language button next to the field. -->
+    <record id="view_website_form_inherit_website_sale_close" model="ir.ui.view">
+        <field name="name">website.form.inherit.website_sale_close</field>
+        <field name="model">website</field>
+        <field name="inherit_id" ref="website.view_website_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="E-commerce Closure" name="page_ecommerce_closure">
+                    <group>
+                        <group string="Status">
+                            <field name="ecommerce_closure_status"/>
+                            <field name="is_ecommerce_open"/>
+                            <field name="ecommerce_close_allow_internal"/>
+                        </group>
+                        <group string="Scheduled Closure">
+                            <field name="ecommerce_close_start"/>
+                            <field name="ecommerce_close_end"/>
+                        </group>
+                    </group>
+                    <group string="Closure Message">
+                        <field name="text_closed_ecommerce" nolabel="1" colspan="2"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

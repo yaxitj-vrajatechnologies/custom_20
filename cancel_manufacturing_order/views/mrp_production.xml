@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="cancel_mrp_production_action" model="ir.actions.server">
+            <field name="name">Cancel Manufacturing Orders</field>
+            <field name="model_id" ref="mrp.model_mrp_production"/>
+            <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+            if records:
+                records.cancel_mrp_production_orders()
+            </field>
+        </record>
+    </data>
+</odoo>

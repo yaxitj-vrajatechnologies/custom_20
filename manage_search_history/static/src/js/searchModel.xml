@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.SearchBarMenu" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='content']" position="inside">
+            <div class="w-100 d-block mt-2">
+                <div class="px-3 fs-5 mb-2 bg-100">
+                    <i class="me-2 text-primary oi" data-icon="filter_alt"/>
+                    <h5 class="o_dropdown_title d-inline">Search History</h5>
+                </div>
+                <div class="history-container px-3">
+                    <t t-set="history" t-value="this.get_search_history()"/>
+                    <t t-if="history" t-foreach="history" t-as="hr" t-key="hr_index">
+                        <div class="d-flex cursor-pointer justify-content-between">
+                            <span class="w-100 px-3" t-on-click="() => this.click_filter(hr)">
+                                <t t-out="hr.field_name"/>
+                            </span>
+                            <i class="px-2 oi" data-icon="delete" t-on-click="() => this.click_remove_filter(hr)"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

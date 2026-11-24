@@ -1,4 +1,3 @@
-import base64
 from odoo import models, fields, api, _
 from datetime import timedelta
 from dateutil.relativedelta import relativedelta
@@ -298,7 +297,7 @@ class FestivalOffersVTS(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': 'product_offer.pdf',
             'type': 'binary',
-            'datas': base64.b64encode(pdf_content),
+            'raw': pdf_content,
             'res_model': self._name,
             'res_id': self.id,
             'mimetype': 'application/pdf',

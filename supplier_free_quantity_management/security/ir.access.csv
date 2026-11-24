@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_supplier_free_rule_user,supplier.free.quantity.rule user,supplier.free.quantity.rule,purchase.group_purchase_user,r,
+access_supplier_free_rule_manager,supplier.free.quantity.rule manager,supplier.free.quantity.rule,purchase.group_purchase_manager,crud,
+rule_supplier_free_company,Supplier Free Offers: allowed companies,supplier.free.quantity.rule,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,5 +1,4 @@
 import ast
-import base64
 from odoo import models, fields
 from datetime import date
 
@@ -18,7 +17,7 @@ class AccountMove(models.Model):
             attachment = self.env['ir.attachment'].create({
                 'name': f'{invoice.name}.pdf',
                 'type': 'binary',
-                'datas': base64.b64encode(pdf_content),
+                'raw': pdf_content,
                 'res_model': self._name,
                 'res_id': invoice.id,
                 'mimetype': 'application/pdf',
