@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <record id="dhl_freight_shipping_charge_page_add_in_sale_order_form_view" model="ir.ui.view">
+            <field name="name">Sales Order</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[last()]" position="after">
+                    <page string="DHL Freight Sweden Shipping Charges">
+                        <field name="dhl_freight_sweden_shipping_charge_ids" readonly="1">
+                            <list nolabel="1" readonly="1">
+                                <field name="dhl_freight_description"/>
+                                <field name="dhl_freight_id"/>
+                                <field name="dhl_freight_unit"/>
+                                <field name="dhl_freight_value"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>			

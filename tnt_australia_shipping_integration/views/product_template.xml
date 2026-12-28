@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnt_au_product_template_form_view" model="ir.ui.view">
+        <field name="name">TNT Australia Product</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="TNT Australia" name="tnt_australia">
+                    <group>
+                        <group>
+                            <field name="tnt_au_is_dangerous_goods"/>
+                            <field name="tnt_au_hazard_class_type" invisible="not tnt_au_is_dangerous_goods"
+                                   required="tnt_au_is_dangerous_goods"/>
+                            <field name="tnt_au_hazard_class_code" invisible="not tnt_au_is_dangerous_goods"
+                                   required="tnt_au_is_dangerous_goods"/>
+                            <field name="tnt_au_hazard_class_name" invisible="not tnt_au_is_dangerous_goods"
+                                   required="tnt_au_is_dangerous_goods"/>
+                            <field name="tnt_au_principle_risk_class" invisible="not tnt_au_is_dangerous_goods"
+                                   required="tnt_au_is_dangerous_goods"/>
+                            <field name="tnt_au_package_group_code" invisible="not tnt_au_is_dangerous_goods"
+                                   required="tnt_au_is_dangerous_goods"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="not tnt_au_is_dangerous_goods">
+                        Enter the values from the dangerous goods declaration of this product, as agreed with TNT.
+                        The product Weight is used as the dangerous goods weight.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

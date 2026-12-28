@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dhl_deleivery_method_configuration" model="ir.ui.view">
+        <field name="name">delivery.carrier.configuration</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='destination']" position='before'>
+                <page string="DHL Configuration" name="dhl_configuration" invisible="delivery_type != 'dhl_parcel'">
+                    <group>
+                        <group>
+                            <field name="company_id" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhlp_product_packaging_id" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhlp_service_type" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhl_parcel_option_input"
+                                   invisible="dhlp_service_type not in ('REFERENCE', 'REFERENCE2', 'PERS_NOTE')"
+                                   required="dhlp_service_type in ('REFERENCE2', 'PERS_NOTE')"/>
+                            <field name="dhlp_package_type" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhlp_product_id" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhl_parcel_label_format" required="delivery_type == 'dhl_parcel'"/>
+                        </group>
+                    </group>
+                    <group string="Customs (receiver outside the EU)">
+                        <group>
+                            <field name="dhl_parcel_export_reason" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhl_parcel_export_type" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhl_parcel_incoterm" required="delivery_type == 'dhl_parcel'"/>
+                            <field name="dhl_parcel_get_customs_invoice"/>
+                        </group>
+                    </group>
+                    <group string="Pickup Points" name="dhl_parcel_pickup_points">
+                        <group>
+                            <field name="dhl_parcel_use_locations"/>
+                        </group>
+                        <div class="text-muted" invisible="not dhl_parcel_use_locations">
+                            <b>Pickup Points:</b> chosen on the sales order, in the Add Shipping wizard, on the
+                            delivery order (field Pickup Point) or at the website checkout. Needs Shipment Option
+                            "PS" or "HANDTPS": the selected ParcelShop is sent to DHL, and the delivery address of
+                            the customer stays the receiver.
+                        </div>
+                    </group>
+                    <div class="text-muted">
+                        <p>
+                            <b>Setup notes</b>
+                        </p>
+                        <ul>
+                            <li>Package Key Info: import keys with "Get Product Key" in Settings &gt; Companies &gt; DHL
+                                Configuration. Domestic products (e.g. EPL, DFY-B2C) only work inside the company's
+                                country; use an international product (e.g. EPL-INT) for other countries, in a
+                                separate shipping method.
+                            </li>
+                            <li>Business or consumer: a receiver that is a company is sent as business, a private
+                                contact as consumer. Consumer products and options (DFY-B2C, PS, HANDT, EVE) only work
+                                for private contacts.
+                            </li>
+                            <li>INS (insurance) sends the delivery order's DHL Declared Value as insured amount.
+                            </li>
+                            <li>Shipment Option "PS" / "HANDTPS": enable "Use Pickup Point locations" and select the
+                                Pickup Point on the sales order or delivery order before validating.
+                            </li>
+                            <li>Customs data is sent automatically when the receiver is outside the EU. Required: EORI
+                                Number on the company, HS Code (8 or 10 digits), Origin of Goods and Weight on each
+                                product. Currency must be EUR, CHF, NOK, GBP or USD. The Incoterm city is the shipper's
+                                city for EXW/FCA/FAS/FOB, otherwise the receiver's city.
+                            </li>
+                            <li>ZPL labels are attached as .ZPL files for Zebra printers; PDF for normal printers.</li>
+                        </ul>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

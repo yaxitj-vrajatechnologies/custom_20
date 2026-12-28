@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_tnt_au_shipping_charge,tnt_au_shipping_charge,tnt.au.shipping.charge,sales_team.group_sale_salesman,cru,
+access_tnt_au_shipping_charge_manager,manager_tnt_au_shipping_charge,tnt.au.shipping.charge,sales_team.group_sale_manager,crud,

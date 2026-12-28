@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_dhl_parcel_product_key,dhl_parcel_product_key,dhl.parcel.product.key,sales_team.group_sale_manager,crud,
+access_dhl_parcel_product_key_user,dhl_parcel_product_key_user,dhl.parcel.product.key,base.group_user,r,

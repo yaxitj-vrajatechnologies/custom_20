@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnt_au_view_picking_form" model="ir.ui.view">
+        <field name="name">TNT Australia Delivery Order</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="tnt_au_action_validate_address" type="object" string="Validate Address"
+                        invisible="delivery_type != 'tnt_au' or state in ('done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="TNT Australia" name="tnt_australia" invisible="delivery_type != 'tnt_au'">
+                    <group>
+                        <group>
+<!--                            <field name="tnt_au_consignment_number"/>-->
+                            <field name="tnt_au_extended_warranty_value"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Validate TNT Address checks the suburb / postcode of the warehouse and the delivery
+                        address and whether the selected TNT service is available between them.
+                        Extended Warranty Value is for this delivery order only (0 to 10,000 AUD).
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

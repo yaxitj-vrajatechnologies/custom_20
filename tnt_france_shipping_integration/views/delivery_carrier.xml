@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnt_method_configuration" model="ir.ui.view">
+        <field name="name">TNT Carrier Information</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='destination']" position='before'>
+                <page string="TNT Configuration" name="tnt_configuration"
+                      invisible="delivery_type != 'tnt_fr'">
+
+                    <!-- General settings -->
+                    <group name="tnt_fr_general">
+                        <group string="Account" name="tnt_fr_account">
+                            <field name="company_id" required="delivery_type == 'tnt_fr'"/>
+                            <field name="package_id" required="delivery_type == 'tnt_fr'"/>
+                        </group>
+                        <group string="Label" name="tnt_fr_label">
+                            <field name="tnt_fr_label_format" widget="radio"
+                                   required="delivery_type == 'tnt_fr'"/>
+                            <field name="tnt_fr_zpl_dpi" widget="radio"
+                                   invisible="tnt_fr_label_format != 'ZPL'"
+                                   required="delivery_type == 'tnt_fr' and tnt_fr_label_format == 'ZPL'"/>
+                        </group>
+                        <group string="Services" name="tnt_fr_services">
+                            <field name="pickup_request"/>
+                            <field name="tnt_fr_validate_address"/>
+                            <field name="tnt_fr_send_notification"/>
+                            <field name="tnt_fr_saturday_delivery"/>
+                        </group>
+                        <group string="Pickup Points" name="tnt_fr_pickup_points">
+                            <field name="tnt_fr_use_locations"/>
+                            <field name="tnt_fr_pickup_type" widget="radio"
+                                   invisible="not tnt_fr_use_locations"
+                                   required="delivery_type == 'tnt_fr' and tnt_fr_use_locations"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small mb-3">
+                        <div invisible="not tnt_fr_saturday_delivery">
+                            <b>Saturday Delivery:</b> only for a shipping date on a Friday, with a service ticked
+                            'Saturday Delivery' in the TNT Shipping tab of the delivery order.
+                        </div>
+                        <div invisible="not tnt_fr_use_locations">
+                            <b>Pickup Points:</b> chosen in the Pickup Point field of the sales order, the Add
+                            Shipping wizard or the delivery order, or at the website checkout.
+                            <span invisible="tnt_fr_pickup_type != 'DROPOFFPOINT'">Partner shops of the zip code /
+                                city of the delivery address; the delivery order needs a partner shop service
+                                (option D, e.g. JD).</span>
+                            <span invisible="tnt_fr_pickup_type != 'DEPOT'">TNT depots of the department of the
+                                delivery zip code.</span>
+                        </div>
+                    </div>
+
+                    <!-- Cash on Delivery, Insurance and Dangerous Goods -->
+                    <separator string="Cash on Delivery, Insurance and Dangerous Goods"/>
+                    <div class="alert alert-warning mb-3" role="alert"
+                         invisible="not tnt_fr_insurance or not tnt_fr_dangerous_goods">
+                        TNT does not allow insurance for dangerous goods: delivery orders with a dangerous goods
+                        type will be blocked while 'Insure Shipments' is enabled.
+                    </div>
+                    <div class="alert alert-warning mb-3" role="alert"
+                         invisible="not tnt_fr_cod or not tnt_fr_use_locations">
+                        Cash on Delivery and pickup points: check with TNT that your COD service can also be
+                        delivered to a partner shop or depot.
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 mb-3" name="tnt_fr_cod_block">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="tnt_fr_cod" nolabel="1"/>
+                                <label for="tnt_fr_cod" class="fw-bold"/>
+                            </div>
+                            <div class="text-muted small mt-1" invisible="not tnt_fr_cod">
+                                TNT collects the amount from the recipient and pays it to the warehouse address.
+                                <ul class="ps-3 mb-0">
+                                    <li>Amount set per delivery order (TNT Shipping tab); left at 0, it is the
+                                        value of the products of that delivery order.</li>
+                                    <li>Maximum 10 000 EUR, sent in EUR.</li>
+                                    <li>Needs a TNT 'retour de paiement' account and a COD service
+                                        (option P, e.g. JP).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-3" name="tnt_fr_insurance_block">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="tnt_fr_insurance" nolabel="1"/>
+                                <label for="tnt_fr_insurance" class="fw-bold"/>
+                            </div>
+                            <div class="text-muted small mt-1" invisible="not tnt_fr_insurance">
+                                One-off insurance of the goods, invoiced by TNT on top of the transport cost.
+                                <ul class="ps-3 mb-0">
+                                    <li>Value set per delivery order; left at 0, it is the value of the
+                                        products. Split over the packages.</li>
+                                    <li>1 to 25 000 EUR, sent in EUR.</li>
+                                    <li>Needs a service with 'Insurance' ticked. Not allowed for dangerous
+                                        goods.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-3" name="tnt_fr_dangerous_goods_block">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="tnt_fr_dangerous_goods" nolabel="1"/>
+                                <label for="tnt_fr_dangerous_goods" class="fw-bold"/>
+                            </div>
+                            <div class="text-muted small mt-1" invisible="not tnt_fr_dangerous_goods">
+                                Declares the dangerous goods of the delivery order to TNT.
+                                <ul class="ps-3 mb-0">
+                                    <li>Set the 'TNT Dangerous Goods' type on the products (LQ, EQ, BB, LB,
+                                        GM).</li>
+                                    <li>One type per delivery order; your TNT account must be authorised
+                                        for it.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

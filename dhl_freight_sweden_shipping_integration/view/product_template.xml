@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_dhl_freight_sweden" model="ir.ui.view">
+        <field name="name">product.template.form.dhl.freight.sweden</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="DHL Dangerous Goods" name="dhl_freight_sweden_dangerous_goods">
+                    <group>
+                        <field name="dhl_freight_sweden_is_dangerous"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not dhl_freight_sweden_is_dangerous">
+                        A goods declaration must always be given to the DHL driver. Class 1 (except UN 0323, 0432, 0454, 0014),
+                        label 2.3, class 7 and class 6.1 packing group I need a written agreement with DHL and cannot be booked from Odoo.
+                    </div>
+                    <group invisible="not dhl_freight_sweden_is_dangerous">
+                        <group string="Identification">
+                            <field name="dhl_freight_sweden_dg_un_number"
+                                   required="dhl_freight_sweden_is_dangerous"/>
+                            <field name="dhl_freight_sweden_dg_adr_class"
+                                   required="dhl_freight_sweden_is_dangerous"/>
+                            <field name="dhl_freight_sweden_dg_proper_shipping_name"
+                                   required="dhl_freight_sweden_is_dangerous"/>
+                            <field name="dhl_freight_sweden_dg_technical_name"/>
+                            <field name="dhl_freight_sweden_dg_packing_group"/>
+                            <field name="dhl_freight_sweden_dg_tunnel_code"/>
+                            <field name="dhl_freight_sweden_dg_flash_point"/>
+                        </group>
+                        <group string="Quantity &amp; Package">
+                            <field name="dhl_freight_sweden_dg_net_quantity"/>
+                            <field name="dhl_freight_sweden_dg_net_quantity_unit"
+                                   required="dhl_freight_sweden_dg_net_quantity"/>
+                            <field name="dhl_freight_sweden_dg_package_type"/>
+                            <field name="dhl_freight_sweden_dg_limited_quantity"/>
+                            <field name="dhl_freight_sweden_dg_excepted_quantity"/>
+                            <field name="dhl_freight_sweden_dg_environment_hazardous"/>
+                            <field name="dhl_freight_sweden_dg_marine_pollutant"/>
+                            <field name="dhl_freight_sweden_dg_marine_pollutant_name"
+                                   invisible="not dhl_freight_sweden_dg_marine_pollutant"
+                                   required="dhl_freight_sweden_dg_marine_pollutant"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

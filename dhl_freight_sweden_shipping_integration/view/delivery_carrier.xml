@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dhl_freight_shiipping_provider_details" model="ir.ui.view">
+        <field name="name">delivery.carrier</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='destination']" position='before'>
+                <page string="DHL Freight Sweden Configuration"
+                      name="dhl_freight_configuration"
+                      invisible="delivery_type != 'dhl_freight_sweden_provider'">
+
+                    <group>
+                        <group string="Shipment Settings">
+                            <field name="company_id"
+                                   required="delivery_type == 'dhl_freight_sweden_provider'"/>
+                            <field name="dhl_freight_sweden_provider_package_id"
+                                   required="delivery_type == 'dhl_freight_sweden_provider'"/>
+                            <field name="dhl_freight_sweden_product_id"
+                                   required="delivery_type == 'dhl_freight_sweden_provider'"/>
+                            <field name="dhl_freight_sweden_payer_code_id"
+                                   required="delivery_type == 'dhl_freight_sweden_provider'"/>
+                            <field name="dhl_freight_sweden_package_type_id"
+                                   required="delivery_type == 'dhl_freight_sweden_provider'"/>
+                        </group>
+                        <group string="Additional Services">
+                            <field name="dhl_freight_sweden_cod"/>
+                            <field name="dhl_freight_sweden_insurance"/>
+                            <field name="dhl_freight_sweden_weekend_delivery"/>
+                            <field name="dhl_freight_sweden_evening_delivery"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Rates &amp; Billing">
+                            <field name="dhl_freight_sweden_address_validation"/>
+                            <field name="dhl_freight_sweden_use_agreement_price"/>
+                            <field name="dhl_freight_sweden_third_party_account"
+                                   placeholder="6 digits, payer code 4"/>
+                        </group>
+                        <group string="Customer Alerts">
+                            <field name="dhl_freight_sweden_notification"/>
+                            <field name="dhl_freight_sweden_pre_advice"/>
+                            <field name="dhl_freight_sweden_monitoring_out_for_delivery"/>
+                            <field name="dhl_freight_sweden_monitoring_delivered"/>
+                        </group>
+                        <group string="Pickup Points"
+                               invisible="dhl_freight_sweden_product_type not in ('103', '109')">
+                            <field name="dhl_freight_sweden_product_type" invisible="1"/>
+                            <field name="dhl_freight_sweden_provider_use_locations"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="International / Customs">
+                            <field name="dhl_freight_sweden_customs_service"/>
+                            <field name="dhl_freight_sweden_customs_procedure_code"
+                                   invisible="not dhl_freight_sweden_customs_service"/>
+                        </group>
+                        <group string="Label">
+                            <field name="dhl_freight_sweden_label_output_type"/>
+                            <field name="dhl_freight_sweden_label_page_type"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <strong>Setup notes</strong>
+                        <ul class="mb-0">
+                            <li>Click <em>Fetch Products</em> on the company after changing services: options not offered by the selected product are blocked when the shipment is booked.</li>
+                            <li>Saturday, Evening Delivery, Notification, delivery alerts and Cash on Delivery are for recipients in Sweden only. Notification, Pre-advice and COD need the recipient phone number.</li>
+                            <li>Cash on Delivery: enter the Bankgiro or Plusgiro number on the company; COD is in SEK only. The amount is set per delivery order.</li>
+                            <li>Customs: enter the EORI number on the company, and HS code, country of origin and weight on the products. A copy of the commercial invoice must always be sent to DHL Freight.</li>
+                            <li>Dangerous goods: fill in the <em>DHL Dangerous Goods</em> tab on the product. For products 202 and 205 the DGD must also be e-mailed to dhlfreight.int.se@dhl.com.</li>
+                            <li>Service points (products 103-DHL Service Point and 109-DHL Parcel Connect): search and select them on the sales order, <em>DHL Freight Sweden</em> tab.</li>
+                        </ul>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

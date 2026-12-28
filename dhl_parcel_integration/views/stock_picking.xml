@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dhl_parcel_view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.dhl.parcel.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="alert alert-warning" role="alert"
+                     invisible="delivery_type != 'dhl_parcel' or state != 'done' or carrier_tracking_ref">
+                    <field name="carrier_tracking_ref" invisible="1"/>
+                    No DHL Parcel shipment was created for this delivery order (see the error in the chatter).
+                    Fix the cause, then use "Send to Shipper" to create the shipment and label.
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <field name="delivery_type" invisible="1"/>
+                <page string="DHL Parcel" name="dhl_parcel" invisible="delivery_type != 'dhl_parcel'">
+                    <group>
+                        <field name="dhl_parcel_shipment_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <group string="Customs (receiver outside the EU)">
+                            <field name="dhl_parcel_declared_value"/>
+                            <field name="dhl_parcel_invoice_number"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Declared Value and Invoice Number are filled automatically when the shipment is sent;
+                        a value you enter yourself is kept.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,31 @@
+<odoo>
+    <data>
+        <record id="tnt_au_shipping_charge_page_add_in_sale_order_form_view" model="ir.ui.view">
+            <field name="name">Sales Order</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[last()]" position="after">
+                    <page string="TNT AU Shipping Charges">
+                        <field name="tnt_au_shipping_charge_ids" readonly="1">
+                            <list nolabel="1" readonly="1">
+                                <field name="tnt_au_rate_code"/>
+                                <field name="tnt_au_service_description_name"/>
+                                <field name="booking_cut_off_time"/>
+                                <field name="collection_cut_off_time"/>
+                                <field name="quote_amount"/>
+                                <field name="estimated_delivery_date_time"/>
+
+                                <button type='object' class="fa fa-arrow-right oe_link" name="set_service"
+                                        string="Use Service"/>
+                            </list>
+                        </field>
+                        <group>
+                            <field name="tnt_au_shipping_charge_id" readonly="1"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>			

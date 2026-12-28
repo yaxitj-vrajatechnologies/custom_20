@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_dhl_freight_charge,dhl_freight_charge,dhl.freight.sweden.charge,base.group_user,crud,
+access_dhl_freight_sweden_product,dhl_freight_sweden_product,dhl.freight.sweden.product,base.group_user,crud,
+access_dhl_freight_sweden_payer_code,dhl_freight_sweden_payer_code,dhl.freight.sweden.payer.code,base.group_user,crud,
+access_dhl_freight_sweden_additional_service,dhl_freight_sweden_additional_service,dhl.freight.sweden.additional.service,base.group_user,crud,
+access_dhl_freight_sweden_package_type,dhl_freight_sweden_package_type,dhl.freight.sweden.package.type,base.group_user,crud,

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="dhl_freight_sweden_customer_form_view" model="ir.ui.view">
+            <field name="name">DHL Freight Sweden Customer</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='sales_purchases']" position="inside">
+                    <group string="DHL Freight Sweden">
+                        <field name="dhl_freight_consinee_id"
+                               placeholder="DHL Consignee Account Number"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

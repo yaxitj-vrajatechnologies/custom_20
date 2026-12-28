@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_dhl_freight_sweden" model="ir.ui.view">
+        <field name="name">stock.picking.form.dhl.freight.sweden</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_dhl_freight_sweden_reprint_documents" type="object"
+                        string="Reprint DHL Documents"
+                        invisible="not carrier_tracking_ref"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="DHL Freight Sweden" name="dhl_freight_sweden"
+                      invisible="delivery_type != 'dhl_freight_sweden_provider'">
+                    <field name="delivery_type" invisible="1"/>
+                    <group>
+                        <group string="Cash on Delivery">
+                            <field name="dhl_freight_sweden_cod_amount"/>
+                            <field name="dhl_freight_sweden_cod_reference"/>
+                            <div colspan="2" class="text-muted">
+                                Leave the amount at 0 to use the value of this delivery order only (backorders are
+                                charged separately).
+                            </div>
+                        </group>
+                        <group string="Customs Invoice">
+                            <field name="dhl_freight_sweden_invoice_type"/>
+                            <field name="dhl_freight_sweden_invoice_number"/>
+                            <field name="dhl_freight_sweden_invoice_date"/>
+                            <field name="dhl_freight_sweden_invoice_amount"/>
+                            <div colspan="2" class="text-muted">
+                                Used only with Customs Handling. Empty values are taken from the posted customer
+                                invoice.
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

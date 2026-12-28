@@ -1,0 +1,278 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* dhl_parcel_integration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-04-17 07:29+0000\n"
+"PO-Revision-Date: 2020-04-17 07:29+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "ADD_RETURN_LABEL (Print extra label for return shipment (for MDP Business app only))"
+msgstr "ADD_RETURN_LABEL (Imprimir etiqueta adicional devolución (solo para la applicación MDP Business))"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_res_company__dhl_url
+msgid "API URL provided by DHL Parcel. i.e: https://api-gw.dhlparcel.nl"
+msgstr "API URL de DHL Parcel. P.ej.: https://api-gw.dhlparcel.nl"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_res_company__dhl_account_number
+msgid "Account Number"
+msgstr "Número de cuenta"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_res_company__dhl_account_number
+msgid "Account number provided by DHL Parcel."
+msgstr "Número de cuenta proporcionado por DHL Parcel."
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_res_company__use_dhl_shipping_provider
+msgid "Are You Using DHL?"
+msgstr "Estás usando DHL parcel?"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "BOUW (Delivery to construction site)"
+msgstr "BOUW (Entrega al emplazamiento de la obra)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "BP (Mailbox delivery)"
+msgstr "BP (Entrega en buzón)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,delivery_type:0
+msgid "Based on Rules"
+msgstr "En base a reglas"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "COD_CASH (Cash on delivery. Payment method cash)"
+msgstr "COD_CASH (Pago contra reembolso. Método de pago en efectivo)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "COD_CHECK (Cash on delivery. Payment method check)"
+msgstr "COD_CHECK (Pago contra reembolso. Verificación del método de pago)"
+
+#. module: dhl_parcel_integration
+#: model:ir.model,name:dhl_parcel_integration.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,delivery_type:0
+msgid "DHL"
+msgstr "DHL"
+
+#. module: dhl_parcel_integration
+#: model_terms:ir.ui.view,arch_db:dhl_parcel_integration.dhl_credential_configuration
+#: model_terms:ir.ui.view,arch_db:dhl_parcel_integration.dhl_deleivery_method_configuration
+msgid "DHL Configuration"
+msgstr "DHL Configuración"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,delivery_type:0
+msgid "DHL Parcel"
+msgstr "DHL Parcel"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "DOOR (Delivery to the address of the recipient)"
+msgstr "DOOR (Entrega a la dirección del destinatario)"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_delivery_carrier__dhlp_product_packaging_id
+msgid "Default Package Type"
+msgstr "Tipo de paquete predeterminado"
+
+#. module: dhl_parcel_integration
+#: model:ir.model,name:dhl_parcel_integration.model_delivery_carrier
+msgid "Delivery Methods"
+msgstr "Método de envío"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "EA (Extra Assurance)"
+msgstr "EA (Garantía adicional)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "EVE (Evening delivery)"
+msgstr "EVE (Entrega nocturna)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "EXP (Expresser)"
+msgstr "EXP (Express)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "EXW (Ex Works. The recipient pays for the transportation from factory to destination)"
+msgstr "EXW (Ex Works. El destinatario paga el transporte desde la fábrica hasta el destino)"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_res_company__dhl_url
+msgid "API URL"
+msgstr "API URL"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,delivery_type:0
+msgid "Fixed Price"
+msgstr "Precio fijo"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "H (Hold for collection)"
+msgstr "H (Retener para acumulación)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "HANDT (Signature on delivery)"
+msgstr "HANDT (Firma en la entrega)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "HANDTPS (Signature on delivery at parcel shop)"
+msgstr "HANDTPS (Firma en la entrega en la tienda de paquetería)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "INS (All risk insurance)"
+msgstr "INS (Seguro a todo riesgo)"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_res_company__use_dhl_shipping_provider
+msgid "If you use DHL Parcel integration then set value to TRUE."
+msgstr "Si utiliza la integración con DHL Parcel, establezca el valor a VERDADERO"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_res_company__dhl_key
+msgid "Key"
+msgstr "Clave"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_res_company__dhl_key
+msgid "Key provided by DHL Parcel."
+msgstr "Clave proporcionada por DHL Parcel."
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_package_type:0
+msgid "LARGE (packages up to 50kg)"
+msgstr "LARGE (paquetes de hasta 50 kg)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_package_type:0
+msgid "MEDIUM (Packages up to 31kg)"
+msgstr "MEDIUM (paquetes de hasta 31 kg)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "NBB (No neighbour delivery)"
+msgstr "NBB (No entregar a vecinos)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "NO_TRACK_TRACE (No track and trace for shipment)"
+msgstr "NO_TRACK_TRACE (Sin seguimiento y rastreo para envío)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_package_type:0
+msgid "PALLET (packages up to 1000kg)"
+msgstr "PALLET (paquetes de hasta 1000 kg)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "PERS_NOTE (Email to the receiver(for MDP Business app only))"
+msgstr "PERS_NOTE (Correo electrónico al receptor (solo para la app MDP Business))"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "PS (Delivery to the specified DHL Parcelshop or DHL Parcelstation)"
+msgstr "PD (Entrega a DHL Parcelshop o DHL Parcelstation especificados)"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_delivery_carrier__dhlp_package_type
+msgid "Package Type"
+msgstr "Tipo de paquete"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_delivery_carrier__dhlp_package_type
+msgid "Package Types those are Given by DHL Parcel"
+msgstr "Tipos de paquetes que son dados por DHL Parcel"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_delivery_carrier__delivery_type
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "RECAP (Additional proof of delivery)"
+msgstr "RECAP (Prueba adicional de entrega)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "REFERENCE (Reference on label)"
+msgstr "REFERENCE (Referencia en la etiqueta)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "REFERENCE2 (Extra reference label)"
+msgstr "REFERENCE2 (Etiqueta de referencia adicional)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "S (Saturday delivery)"
+msgstr "S (Entrega en sábado)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_package_type:0
+msgid "SMALL (packages up to 20kg)"
+msgstr "SMALL (paquetes de hasta 20 kg)"
+
+#. module: dhl_parcel_integration
+#: selection:delivery.carrier,dhlp_service_type:0
+msgid "SSN (Undisclosed sender)"
+msgstr "SSN (Remitente no revelado)"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_delivery_carrier__dhlp_product_packaging_id
+msgid "Selected packaging type, used in the request parameter"
+msgstr "Tipo de embalaje seleccionado, utilizado en el parámetro de solicitud"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_delivery_carrier__dhlp_service_type
+msgid "Service Types those are Given by DHL Parcel"
+msgstr "Tipos de servicios que son dados por DHL Parcel"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_delivery_carrier__dhlp_service_type
+msgid "Shipment Options"
+msgstr "Opciones de envío"
+
+#. module: dhl_parcel_integration
+#: model_terms:ir.ui.view,arch_db:dhl_parcel_integration.dhl_credential_configuration
+msgid "Test Connection"
+msgstr "Probar conexión"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,field_description:dhl_parcel_integration.field_res_company__dhl_userid
+msgid "User ID"
+msgstr "ID de usuario"
+
+#. module: dhl_parcel_integration
+#: model:ir.model.fields,help:dhl_parcel_integration.field_res_company__dhl_userid
+msgid "User ID provided by DHL Parcel."
+msgstr "ID de usuario proporcionada por DHL Parcel."
+

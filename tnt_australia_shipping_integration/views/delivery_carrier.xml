@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnt_australia_method_configuration" model="ir.ui.view">
+        <field name="name">TNT Australia Carrier Information</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='destination']" position='before'>
+                <page string="TNT Australia Configuration" name="tnt_australia_configuration"
+                      invisible="delivery_type != 'tnt_au'">
+                    <group>
+                        <group required="delivery_type == 'tnt_au'">
+                            <field name="company_id"/>
+                            <field name="package_id"/>
+                            <field name="service_code"/>
+                            <field name="weight_measure_unit"/>
+                            <field name="dimension_measure_unit"/>
+                        </group>
+                        <group required="delivery_type == 'tnt_au'">
+                            <field name="payer"/>
+                            <field name="dangerous_goods_indicator"/>
+                            <field name="label_format"/>
+                            <field name="food_indicator"/>
+<!--                            <field name="cancel_indicator"/>-->
+                        </group>
+
+                    </group>
+                    <group>
+                        <group string="Extended Warranty (Insurance)">
+                            <field name="tnt_au_extended_warranty_class"/>
+                            <field name="tnt_au_auto_extended_warranty"/>
+                            <div class="text-muted" colspan="2">
+                                The amount is set per delivery order (TNT Australia tab of the delivery order),
+                                0 to 10,000 AUD. Set a class to use Extended Warranty.
+                            </div>
+                        </group>
+                        <group string="Customer Alert">
+                            <field name="tnt_au_alert_type"/>
+                            <field name="tnt_au_alert_address_type"
+                                   required="delivery_type == 'tnt_au' and tnt_au_alert_type"
+                                   invisible="not tnt_au_alert_type"/>
+                            <div class="text-muted" colspan="2">
+                                The alert is sent by TNT to the Email or Phone of the delivery contact.
+                            </div>
+                        </group>
+                        <group string="Third Party Billing" invisible="payer != 'T'">
+                            <field name="tnt_au_third_party_partner_id"
+                                   required="delivery_type == 'tnt_au' and payer == 'T'"/>
+                            <field name="tnt_au_third_party_code"
+                                   required="delivery_type == 'tnt_au' and payer == 'T'"/>
+                            <div class="text-muted" colspan="2">
+                                Freight is charged to the company Account Number; TNT receives this address as
+                                the paying third party. The address must be in Australia.
+                            </div>
+                        </group>
+                        <group string="Dangerous Goods">
+                            <div class="text-muted" colspan="2">
+                                Mark products as TNT Dangerous Goods in the TNT Australia tab of the product.
+                                Their details are sent with each package that contains them.
+                                Dangerous goods require a TNT account approved for dangerous goods.
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

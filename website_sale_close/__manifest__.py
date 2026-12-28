@@ -45,7 +45,7 @@
     'images': ['static/description/cover.gif'],
 
     # Author
-    "author": "Coop IT Easy SC, Vraja Technologies",
+    "author": "Vraja Technologies",
     "website": "www.vrajatechnologies.com",
     "maintainer": "Vraja Technologies",
     "live_test_url": "https://www.vrajatechnologies.com/contactus",
@@ -55,6 +55,6 @@
     "installable": True,
     "application": False,
     "auto_install": False,
-    "price": '',
+    "price": '29',
     "currency": "EUR",
 }

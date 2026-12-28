@@ -1,0 +1,65 @@
+<odoo>
+    <data>
+        <record id="tnt_service_view" model="ir.ui.view">
+            <field name="name">stock.picking</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button type="object" name="action_tnt_fr_validate_address"
+                            string="Validate Address" class="btn-secondary"
+                            invisible="delivery_type != 'tnt_fr' or not tnt_fr_carrier_validate_address"
+                            help="Checks the zip code and city of the sender and of the recipient with the TNT cities guide."/>
+                </xpath>
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="tnt_fr_currency_id" invisible="1"/>
+                    <field name="tnt_fr_carrier_cod" invisible="1"/>
+                    <field name="tnt_fr_carrier_insurance" invisible="1"/>
+                    <field name="tnt_fr_carrier_validate_address" invisible="1"/>
+                    <field name="tnt_fr_carrier_dangerous_goods" invisible="1"/>
+                    <field name="tnt_fr_cod_amount" readonly="carrier_tracking_ref"
+                           invisible="delivery_type != 'tnt_fr' or not tnt_fr_carrier_cod"/>
+                    <field name="tnt_fr_insured_value" readonly="carrier_tracking_ref"
+                           invisible="delivery_type != 'tnt_fr' or not tnt_fr_carrier_insurance"/>
+                    <field name="tnt_fr_hazardous_material" readonly="carrier_tracking_ref"
+                           invisible="delivery_type != 'tnt_fr' or not tnt_fr_carrier_dangerous_goods"/>
+                </xpath>
+                <xpath expr="//notebook" position='inside'>
+                    <page string="TNT Services" invisible="delivery_type != 'tnt_fr'">
+                        <separator string="Select Delivery Service"/>
+                        <group>
+                            <field name="tnt_shipping_service_id" readonly="1"/>
+                        </group>
+
+                        <field name="tnt_shipping_service_ids" readonly="1">
+                            <list nolabel="1" readonly="1">
+                                <field name="service_code"/>
+                                <field name="service_label"/>
+                                <field name="shipping_date"/>
+                                <field name="due_date"/>
+                                <field name="saturday_delivery"/>
+                                <field name="insurance"/>
+                                <button type='object' icon="arrow_forward" class="oe_link" name="set_service"
+                                        string="Use Service"/>
+                            </list>
+                        </field>
+                        <button type="object" name="get_service"
+                                string="Get Service"/>
+
+                        <div class="text-muted">
+                            Amounts left at 0 are filled with the value of the products of this delivery order when
+                            the shipment is created; amounts you enter are kept. Each backorder gets its own amounts.
+                            COD Amount is used only when Cash on Delivery is enabled on the shipping method, Insured
+                            Value only when Insure Shipments is enabled, Dangerous Goods only when it is enabled on
+                            the shipping method. Click Get Service to refresh the Saturday Delivery and Insurance
+                            columns before shipping.
+                        </div>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='carrier_id']" position='after'>
+                    <field name="pickup_number" readonly="1" invisible="delivery_type != 'tnt_fr'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tnt_fr_product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.tnt.fr</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="TNT Dangerous Goods" name="tnt_fr_dangerous_goods">
+                    <group>
+                        <field name="tnt_fr_hazardous_material"/>
+                    </group>
+                    <div class="text-muted">
+                        Choose the type only for dangerous goods, to be declared to TNT. Leave empty for a normal
+                        product. TNT accepts one type per shipment, your TNT account must be authorised for it, and
+                        Dangerous Goods must be enabled on the TNT shipping method.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,48 @@
+<odoo>
+    <record id="tnt_au_configuration" model="ir.ui.view">
+        <field name="name">TNT Australia Configuration</field>
+        <field name="model">res.company</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[last()]" position="after">
+                <page string="TNT Australia Configuration">
+                    <group>
+                        <field name="tnt_australia_shipping_provider"/>
+                    </group>
+                    <group invisible="tnt_australia_shipping_provider != True">
+                        <div class="alert alert-info" role="alert" colspan="2">
+                            <strong>Rate API URLs:</strong>
+                            <br/>
+                            Sandbox:
+                            <code>https://uat.tntexpress.com.au/Rttnet/inputRequest.aspx</code>
+                            <br/>
+                            Production:
+                            <code>https://api.tntexpress.com.au/RTTNET/inputrequest.aspx</code>
+                            <br/>
+                            <br/>
+                            <strong>Create Shipment API URLs:</strong>
+                            <br/>
+                            Sandbox:
+                            <code>https://uat.tntexpress.com.au/Webservices/Conservice/ConsignmentService.svc</code>
+                            <br/>
+                            Production:
+                            <code>https://www.tntexpress.com.au/Webservices/Conservice/ConsignmentService.svc</code>
+                        </div>
+
+                        <group invisible="tnt_australia_shipping_provider != True"
+                               required="tnt_australia_shipping_provider != False">
+                            <field name="tnt_rate_au_api_url"/>
+                           <field name="tnt_shipment_au_api_url"/>
+                            <field name="tnt_au_username"/>
+                            <field name="tnt_au_password"/>
+                            <field name="tnt_au_sender_code"/>
+                            <field name="tnt_au_account_number"/>
+                            <field name="tnt_au_prefix"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

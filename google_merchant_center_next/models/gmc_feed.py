@@ -747,8 +747,14 @@ class GMCFeed(models.Model):
                 url = "%s/%s" % (base, url)
 
             # 4. Variant fallback parameter
-            if self.include_variants and product._name == 'product.product' and '?' not in url:
-                url = "%s?product_id=%d" % (url, product.id)
+            if self.include_variants and product._name == 'product.product':
+                # The query string must come BEFORE the '#fragment', never inside it.
+                url_main, hash_sep, url_fragment = url.partition('#')
+                if 'product_id=' not in url_main:
+                    url_main = "%s%sproduct_id=%d" % (
+                        url_main, '&' if '?' in url_main else '?', product.id
+                    )
+                url = url_main + hash_sep + url_fragment
 
             return url
 
@@ -977,7 +983,8 @@ class GMCFeed(models.Model):
             for col in columns:
                 value = self._resolve_column_value(col, product)
                 tag = col.custom_column_key if col.column_key == 'custom' else col.column_key
-                lines.append("      <%s>%s</%s>" % (tag, self._escape(value), tag))
+                if value and value.strip():
+                    lines.append("      <%s>%s</%s>" % (tag, self._escape(value), tag))
 
                 # Collect warning if this is a required column with an empty result
                 if col in required_keys and (not value or not value.strip()):

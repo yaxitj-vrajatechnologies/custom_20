@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_company_dhl_freight_configuration" model="ir.ui.view">
+        <field name="name">DHL Freight Sweden Configuration</field>
+        <field name="model">res.company</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[last()]" position="after">
+                <page string="DHL Freight Sweden Configuration">
+
+                    <group>
+                        <field name="use_dhl_freight_sweden_shipping_provider"/>
+                    </group>
+                    <group invisible="use_dhl_freight_sweden_shipping_provider != True">
+                        <div colspan="2"
+                             style="border: 0.5px solid #b5d4f4; background: #e6f1fb; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; font-weight: 600; color: #185fa5; margin-bottom: 8px;">
+                                <span>&#9432; API URL Reference</span>
+                            </div>
+                            <hr style="border: none; border-top: 0.5px solid #b5d4f4; margin: 0 0 8px 0;"/>
+                            <div style="margin-bottom: 4px;">
+                                <span style="font-size: 12px; font-weight: 600; color: #444;">SandBox URL :</span>
+                                <span style="font-size: 12px; font-family: monospace; color: #185fa5;">&#160;https://test-api.freight-logistics.dhl.com</span>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <span style="font-size: 12px; font-weight: 600; color: #444;">Production URL :
+                                </span>
+                                <span style="font-size: 12px; font-family: monospace; color: #185fa5;">&#160;https://api.freight-logistics.dhl.com</span>
+                            </div>
+                            <hr style="border: none; border-top: 0.5px solid #b5d4f4; margin: 0 0 10px 0;"/>
+                            <a href="https://vrajatechnologies.com/wp-content/uploads/2026/06/DHL_Freight_Sweden_Configuration_Guide_Vraja.pdf"
+                               target="_blank"
+                               style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 0.5px solid #b5d4f4; border-radius: 6px; background: #fff; color: #185fa5; font-size: 12px; font-weight: 500; text-decoration: none;">
+                                &#128196; How to Obtain Credentials &#8599;
+                            </a>
+                        </div>
+                        <field name="dhl_freight_sweden_api_url"
+                               required="use_dhl_freight_sweden_shipping_provider != False"/>
+                        <field name="dhl_freight_sweden_client_key"
+                               required="use_dhl_freight_sweden_shipping_provider != False"/>
+                        <field name="dhl_freight_sweden_account_number"
+                               required="use_dhl_freight_sweden_shipping_provider != False"/>
+                    </group>
+                    <group invisible="use_dhl_freight_sweden_shipping_provider != True">
+                        <group string="Customs &amp; Cash on Delivery">
+                            <field name="dhl_freight_sweden_eori" placeholder="e.g. SE5561234567"/>
+                            <field name="dhl_freight_sweden_cod_bankgiro" placeholder="digits only"/>
+                            <field name="dhl_freight_sweden_cod_plusgiro" placeholder="digits only"/>
+                        </group>
+                        <group string="Agreement Price (myDHL Freight e-ID)">
+                            <field name="dhl_freight_sweden_eid_username"/>
+                            <field name="dhl_freight_sweden_eid_password" password="True"/>
+                            <div colspan="2" class="text-muted">
+                                Needed only when "Use Agreement (Negotiated) Price" is enabled on a shipping method.
+                            </div>
+                        </group>
+                    </group>
+                    <!-- Fetch button -->
+                    <div class="mb-3" invisible="use_dhl_freight_sweden_shipping_provider != True">
+                        <button name="action_dhl_freight_sweden_fetch_products"
+                                string="🔄 Fetch Products from DHL API"
+                                type="object"
+                                class="btn btn-primary"/>
+                        <span class="text-muted ms-2" style="font-size:12px;">
+                            Fetches available products and payer codes directly from the DHL Freight Sweden API.
+                        </span>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
